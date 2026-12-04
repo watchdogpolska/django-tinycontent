@@ -17,6 +17,17 @@ jobs:
       - run: ruff check .
       - run: ruff format --check .
 
+  python-versions:
+    # Classifiers in pyproject.toml are the source of truth; fails if the test
+    # matrix, requires-python, ruff target, Dockerfile or docs drift from them.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python scripts/check_python_versions.py
+
   test:
     runs-on: ubuntu-latest
     strategy:
