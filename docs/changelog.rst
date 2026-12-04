@@ -1,6 +1,22 @@
 Release Notes
 =============
 
+v2.2.0
+------
+
+* Dropped support for Python 3.10; the minimum is now Python 3.11
+  (``requires-python = ">=3.11"``, Ruff ``target-version = "py311"``).
+* Added support for Python 3.14 and 3.15.
+* CI now tests against both Django 5.2 LTS (Python 3.11–3.14) and
+  Django 6.1 (Python 3.12–3.15), covering only the Django/Python pairs
+  Django itself supports.
+* Added a CI check (``scripts/check_python_versions.py``, also
+  ``make check-versions``) that fails when the supported Python versions
+  drift between ``pyproject.toml``, the CI test matrix, the Dockerfile
+  and the docs.
+* The dev container image now uses Python 3.14 (run ``make demo-build``
+  to rebuild).
+
 v2.1.2
 ------
 

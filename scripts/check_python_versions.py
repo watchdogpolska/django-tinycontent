@@ -18,9 +18,8 @@ from __future__ import annotations
 
 import re
 import sys
-from pathlib import Path
-
 import tomllib
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PYPROJECT = ROOT / "pyproject.toml"
@@ -110,7 +109,7 @@ def main() -> int:
     elif parse(m.group(1)) not in supported:
         errors.append(f"Dockerfile: Python {m.group(1)} is not supported")
 
-    # Docs prose, e.g. "Python 3.10, 3.11,\n3.12 and 3.13 are supported"
+    # Docs prose, e.g. "Python 3.11, 3.12,\n3.13 and 3.14 are supported"
     for path in DOC_FILES:
         text = " ".join(path.read_text().split())
         m = re.search(
