@@ -8,5 +8,13 @@
   "baseBranchPatterns": ["dev"],
   "enabledManagers": ["pep621", "github-actions"],
   "minimumReleaseAge": "7 days",
-  "labels": ["dependencies"]
+  "labels": ["dependencies"],
+  "packageRules": [
+    {
+      "description": "Supported Python versions are a policy decision tied to Django's own Python support, kept consistent across pyproject classifiers, the CI matrix, the Dockerfile and docs by scripts/check_python_versions.py - not a routine bump of one setup-python value.",
+      "matchManagers": ["github-actions"],
+      "matchDepNames": ["python"],
+      "enabled": false
+    }
+  ]
 }
