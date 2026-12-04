@@ -1,9 +1,25 @@
 Installation
 ------------
 
-Installation is simple::
+django-tinycontent is installed from GitHub, not PyPI. The
+``django-tinycontent`` name on PyPI belongs to the original,
+unmaintained project, so ``pip install django-tinycontent`` would give
+you that instead. Install a release tag directly::
 
-    pip install django-tinycontent
+    pip install "django-tinycontent @ git+https://github.com/watchdogpolska/django-tinycontent.git@v2.2.1"
+
+or, in a ``requirements.txt``::
+
+    django-tinycontent @ git+https://github.com/watchdogpolska/django-tinycontent.git@v2.2.1
+
+The ``git+`` form needs ``git`` installed. Where it isn't (e.g.
+``python:*-slim`` Docker images), install the same tag's source archive
+instead::
+
+    pip install "django-tinycontent @ https://github.com/watchdogpolska/django-tinycontent/archive/refs/tags/v2.2.1.tar.gz"
+
+Releases are listed at
+https://github.com/watchdogpolska/django-tinycontent/releases.
 
 Then, add ``tinycontent`` to your ``INSTALLED_APPS``.
 
@@ -13,7 +29,7 @@ TinyMCE admin editor (optional)
 By default, ``content`` is edited in the admin as a plain textarea. You
 can switch it to a `django-tinymce`_ rich text editor instead::
 
-    pip install "django-tinycontent[tinymce]"
+    pip install "django-tinycontent[tinymce] @ git+https://github.com/watchdogpolska/django-tinycontent.git@v2.2.1"
 
 Then add ``tinymce`` to ``INSTALLED_APPS`` (alongside ``tinycontent``)
 and set::

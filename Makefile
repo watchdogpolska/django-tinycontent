@@ -1,4 +1,4 @@
-.PHONY: clean docs lint test coverage check-versions sdist demo-build demo-up demo-shell demo-down demo-reset
+.PHONY: clean docs lint test coverage check-versions check-install-docs sdist demo-build demo-up demo-shell demo-down demo-reset
 
 # All tests/python/dependency commands run inside the dev container, not
 # on the host - see the hard rule in CLAUDE.md.
@@ -11,6 +11,7 @@ help:
 	@echo "test - run tests"
 	@echo "coverage - check code coverage"
 	@echo "check-versions - check Python versions are consistent across the project"
+	@echo "check-install-docs - check install docs pin the current release tag"
 	@echo "sdist - package"
 	@echo "demo-build - build the demo dev container image"
 	@echo "demo-up - run the demo site at http://localhost:8001"
@@ -41,14 +42,16 @@ test:
 check-versions:
 	$(RUN) python scripts/check_python_versions.py
 
+check-install-docs:
+	$(RUN) python scripts/check_install_docs.py
+
 coverage:
 	$(RUN) pytest --cov=tinycontent --cov-report=term-missing
 
-# No PyPI publishing is set up for this fork yet (twine is still declared
-# in pyproject.toml's "dev" extra for whenever that changes). Uncomment and
-# add "release" back to .PHONY/help above once a release process exists.
-# release: clean lint test sdist
-# 	$(RUN) twine upload -r pypi dist/*
+# There is deliberately no "release" target: this package is never
+# published to PyPI (the django-tinycontent name there belongs to the
+# original, unmaintained project). Releases are GitHub releases only, and
+# users install from a release tag - see docs/installation.rst.
 
 sdist: clean
 	$(RUN) python -m build
