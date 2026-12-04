@@ -1,6 +1,26 @@
 Release Notes
 =============
 
+v2.2.1
+------
+
+* Installation docs now install from a GitHub release tag
+  (``django-tinycontent @ git+https://github.com/watchdogpolska/django-tinycontent.git@v2.2.1``)
+  instead of ``pip install django-tinycontent``. This package is never
+  published to PyPI: the ``django-tinycontent`` name there belongs to
+  the original, unmaintained project, so the old instructions installed
+  that package instead of this one. The same applies to the
+  ``[tinymce]`` extra.
+* The ``ImproperlyConfigured`` error raised when
+  ``TINYCONTENT_USE_TINYMCE`` is enabled without ``django-tinymce`` no
+  longer suggests installing from PyPI.
+* Removed ``twine`` from the ``dev`` extra and the commented-out
+  ``make release`` (PyPI upload) target.
+* Added a CI check (``scripts/check_install_docs.py``, also
+  ``make check-install-docs``) that fails if the install instructions
+  in ``README.rst`` or ``docs/installation.rst`` pin a tag other than
+  ``v<__version__>``, or install ``django-tinycontent`` from PyPI.
+
 v2.2.0
 ------
 

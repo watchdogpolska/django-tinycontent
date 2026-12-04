@@ -32,6 +32,17 @@ jobs:
           python-version: "3.14"
       - run: python scripts/check_python_versions.py
 
+  install-docs:
+    # Never published to PyPI; fails if README/docs install lines don't pin
+    # the git URL to v<__version__>, or install django-tinycontent from PyPI.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - run: python scripts/check_install_docs.py
+
   test:
     runs-on: ubuntu-latest
     strategy:

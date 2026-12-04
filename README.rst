@@ -3,9 +3,12 @@ content blocks, much like django-boxes.
 
 Originally created by Dominic Rodger; now independently maintained.
 
-Installation is simple::
+This package is installed from GitHub, not PyPI. The
+``django-tinycontent`` name on PyPI belongs to the original,
+unmaintained project, so ``pip install django-tinycontent`` would give
+you that instead. Install a release tag directly::
 
-    pip install django-tinycontent
+    pip install "django-tinycontent @ git+https://github.com/watchdogpolska/django-tinycontent.git@v2.2.1"
 
 Add ``tinycontent`` to your ``INSTALLED_APPS``.
 

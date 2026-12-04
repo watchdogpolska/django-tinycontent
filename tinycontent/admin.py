@@ -101,9 +101,9 @@ class TinyContentAdmin(admin.ModelAdmin):
         except ImportError as exc:
             raise ImproperlyConfigured(
                 "TINYCONTENT_USE_TINYMCE is enabled but django-tinymce is not "
-                'installed. Install it with `pip install "django-tinycontent'
-                '[tinymce]"` (or `pip install django-tinymce` directly), and '
-                'add "tinymce" to INSTALLED_APPS.'
+                "installed. Install django-tinycontent with its `tinymce` extra "
+                "(see the installation docs) or `pip install django-tinymce` "
+                'directly, and add "tinymce" to INSTALLED_APPS.'
             ) from exc
 
         # TinyMCE 6+ shows an "evaluation mode" nag unless license_key is
