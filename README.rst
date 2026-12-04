@@ -38,5 +38,5 @@ a dotted path to a callable that takes the raw content and returns the
 transformed content. You can also set ``TINYCONTENT_FILTER`` to be a
 list of dotted paths to callables, to chain filters together.
 
-django-tinycontent supports Django 5.2 and above. Python 3.10, 3.11,
-3.12 and 3.13 are supported.
+django-tinycontent supports Django 5.2 and above (tested against 5.2 LTS
+and 6.1). Python 3.11, 3.12, 3.13, 3.14 and 3.15 are supported.

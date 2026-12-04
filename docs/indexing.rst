@@ -13,9 +13,18 @@ indexer:
   each block's admin page).
 * Autocreates a blank, inactive content block for any referenced name
   that doesn't exist yet.
-* Marks blocks it created itself as inactive again if a later scan no
-  longer finds any reference to them (blocks you didn't create
-  yourself are never touched this way).
+* Keeps each block's ``active`` flag in sync with what it found:
+
+  * Any block with no references left is marked inactive, whether the
+    indexer created it or you did.
+  * A referenced block that has content is marked active again. A
+    referenced block that is still blank (such as a fresh autocreated
+    placeholder) keeps whatever flag it has.
+
+  The scanner only sees Django templates with literal tag names, so a
+  block used only from Python code, from Jinja2 templates, or through a
+  variable name (see below) is marked inactive too. ``active`` doesn't
+  affect rendering, so these blocks still display normally.
 
 .. contents::
    :local:

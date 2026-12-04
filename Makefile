@@ -1,4 +1,4 @@
-.PHONY: clean docs lint test coverage sdist demo-build demo-up demo-shell demo-down demo-reset
+.PHONY: clean docs lint test coverage check-versions sdist demo-build demo-up demo-shell demo-down demo-reset
 
 # All tests/python/dependency commands run inside the dev container, not
 # on the host - see the hard rule in CLAUDE.md.
@@ -10,6 +10,7 @@ help:
 	@echo "lint - run ruff"
 	@echo "test - run tests"
 	@echo "coverage - check code coverage"
+	@echo "check-versions - check Python versions are consistent across the project"
 	@echo "sdist - package"
 	@echo "demo-build - build the demo dev container image"
 	@echo "demo-up - run the demo site at http://localhost:8001"
@@ -36,6 +37,9 @@ lint:
 
 test:
 	$(RUN) pytest
+
+check-versions:
+	$(RUN) python scripts/check_python_versions.py
 
 coverage:
 	$(RUN) pytest --cov=tinycontent --cov-report=term-missing

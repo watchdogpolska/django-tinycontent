@@ -18,8 +18,8 @@ Each content block has:
   :ref:`filters`. Edited as a plain textarea by default, or with a
   `TinyMCE <https://github.com/jazzband/django-tinymce>`_ rich text
   editor - see :doc:`installation`.
-* ``active`` - an admin-facing bookkeeping flag. It does not affect
-  rendering.
+* ``active`` - an admin-facing bookkeeping flag, kept in sync by the
+  indexer (see :doc:`indexing`). It does not affect rendering.
 * A read-only list of every template/line where the block is
   referenced, rebuilt each time the indexer runs.
 

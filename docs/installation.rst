@@ -42,5 +42,5 @@ already sets a ``license_key``, in which case yours is respected as-is.
 Version Support
 ---------------
 
-Python 3.10, 3.11, 3.12 and 3.13 are supported, along with Django
-5.2 and above.
+Python 3.11, 3.12, 3.13, 3.14 and 3.15 are supported, along with Django
+5.2 and above (tested against Django 5.2 LTS and 6.1).
