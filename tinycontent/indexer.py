@@ -139,9 +139,17 @@ class TinyContentIndexer:
             TinyContentUsage.objects.bulk_create(usage_objs, ignore_conflicts=True)
             result.usages_recorded = len(usage_objs)
 
+            # `active` mirrors what the scan found: any block with no
+            # usages is deactivated (whoever created it), and a used block
+            # with content is (re)activated. Used blocks that are still blank
+            # (e.g. fresh autocreated placeholders) keep their current flag.
+            # "Has content" matches the template tags' own blank check.
             used_ids = {usage.content_id for usage in usage_objs}
-            TinyContent.objects.filter(autocreated=True).exclude(
-                id__in=used_ids
-            ).update(active=False)
+            TinyContent.objects.exclude(id__in=used_ids).filter(active=True).update(
+                active=False
+            )
+            TinyContent.objects.filter(id__in=used_ids, active=False).exclude(
+                content=""
+            ).update(active=True)
 
         return result

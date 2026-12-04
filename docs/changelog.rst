@@ -16,6 +16,17 @@ v2.2.0
   and the docs.
 * The dev container image now uses Python 3.14 (run ``make demo-build``
   to rebuild).
+* Behaviour change: the indexer now keeps ``active`` in sync for every
+  content block, not only for blocks it autocreated. After each run:
+
+  * any block with no template usages is set ``active=False``
+  * any used block with non-blank content is set ``active=True``
+  * used blocks that are still blank keep their current flag
+
+  This means a block used only from Python code, from Jinja2 templates
+  or through a variable tag name is now shown as inactive in the admin.
+  Rendering is unaffected. Hand-made ``active`` changes are also
+  overwritten on the next index run.
 
 v2.1.2
 ------

@@ -76,50 +76,87 @@ def test_build_is_idempotent_rebuild_from_scratch(tmp_path):
 
 
 @pytest.mark.django_db
-def test_build_only_deactivates_autocreated_rows(tmp_path):
-    manual = TinyContent.objects.create(
-        name="manual", content="Hello", active=True, autocreated=False
-    )
-    auto = TinyContent.objects.create(
-        name="stale-auto", content="", active=True, autocreated=True
+@pytest.mark.parametrize("autocreated", [True, False])
+def test_build_deactivates_unused_rows(tmp_path, autocreated):
+    content = TinyContent.objects.create(
+        name="stale", content="Hello", active=True, autocreated=autocreated
     )
     (tmp_path / "page.html").write_text("no tags here\n")
 
     with override_settings(TEMPLATES=_templates_setting(tmp_path)):
         TinyContentIndexer.build()
 
-    manual.refresh_from_db()
-    auto.refresh_from_db()
-
-    # Manually-created row is untouched even though it now has 0 usages.
-    assert manual.active is True
-    # Indexer-created row with 0 usages gets deactivated.
-    assert auto.active is False
+    content.refresh_from_db()
+    assert content.active is False
 
 
 @pytest.mark.django_db
-def test_build_does_not_touch_active_while_still_used(tmp_path):
-    auto = TinyContent.objects.create(
-        name="welcome", content="Hi", active=True, autocreated=True
+def test_build_keeps_used_row_with_content_active(tmp_path):
+    content = TinyContent.objects.create(name="welcome", content="Hi", active=True)
+    (tmp_path / "page.html").write_text("{% tinycontent_simple 'welcome' %}\n")
+
+    with override_settings(TEMPLATES=_templates_setting(tmp_path)):
+        TinyContentIndexer.build()
+
+    content.refresh_from_db()
+    assert content.active is True
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("autocreated", [True, False])
+def test_build_reactivates_used_row_with_content(tmp_path, autocreated):
+    content = TinyContent.objects.create(
+        name="welcome", content="Hi", active=False, autocreated=autocreated
     )
     (tmp_path / "page.html").write_text("{% tinycontent_simple 'welcome' %}\n")
 
     with override_settings(TEMPLATES=_templates_setting(tmp_path)):
         TinyContentIndexer.build()
 
-    auto.refresh_from_db()
-    assert auto.active is True
+    content.refresh_from_db()
+    assert content.active is True
 
 
 @pytest.mark.django_db
-def test_build_deactivates_autocreated_row_even_if_manually_reactivated(tmp_path):
-    auto = TinyContent.objects.create(
-        name="welcome", content="Hi", active=True, autocreated=True
+def test_build_does_not_reactivate_used_row_without_content(tmp_path):
+    content = TinyContent.objects.create(
+        name="welcome", content="", active=False, autocreated=True
     )
-    (tmp_path / "page.html").write_text("no tags here\n")
+    (tmp_path / "page.html").write_text("{% tinycontent_simple 'welcome' %}\n")
 
     with override_settings(TEMPLATES=_templates_setting(tmp_path)):
         TinyContentIndexer.build()
 
-    auto.refresh_from_db()
-    assert auto.active is False
+    content.refresh_from_db()
+    assert content.active is False
+
+
+@pytest.mark.django_db
+def test_build_leaves_used_blank_row_active_flag_alone(tmp_path):
+    # A used-but-blank row isn't forced inactive either; only "no usages"
+    # deactivates.
+    content = TinyContent.objects.create(name="welcome", content="", active=True)
+    (tmp_path / "page.html").write_text("{% tinycontent_simple 'welcome' %}\n")
+
+    with override_settings(TEMPLATES=_templates_setting(tmp_path)):
+        TinyContentIndexer.build()
+
+    content.refresh_from_db()
+    assert content.active is True
+
+
+@pytest.mark.django_db
+def test_build_deactivates_then_reactivates_when_usage_returns(tmp_path):
+    content = TinyContent.objects.create(name="welcome", content="Hi", active=True)
+    page = tmp_path / "page.html"
+
+    with override_settings(TEMPLATES=_templates_setting(tmp_path)):
+        page.write_text("no tags here\n")
+        TinyContentIndexer.build()
+        content.refresh_from_db()
+        assert content.active is False
+
+        page.write_text("{% tinycontent_simple 'welcome' %}\n")
+        TinyContentIndexer.build()
+        content.refresh_from_db()
+        assert content.active is True
