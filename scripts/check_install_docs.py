@@ -6,7 +6,8 @@ This fails if:
 
 - a doc has no ``git+https://github.com/watchdogpolska/django-tinycontent.git``
   install line at all
-- any such line pins a ref other than ``v<__version__>``
+- any such line, or any ``.../archive/refs/tags/<tag>.tar.gz`` (the no-git
+  alternative), pins a ref other than ``v<__version__>``
   (from ``tinycontent/__init__.py``)
 - any indented ``pip install`` command (an RST literal block) installs
   ``django-tinycontent`` without the git URL, which would silently pull the
@@ -27,7 +28,11 @@ INIT = ROOT / "tinycontent" / "__init__.py"
 DOC_FILES = [ROOT / "README.rst", ROOT / "docs" / "installation.rst"]
 REPO_URL = "git+https://github.com/watchdogpolska/django-tinycontent.git"
 
+ARCHIVE_URL = "https://github.com/watchdogpolska/django-tinycontent/archive/refs/tags/"
+
 GIT_REF_RE = re.compile(re.escape(REPO_URL) + r"@([^\s\"']+)")
+# The no-git alternative: the same tag's source archive.
+ARCHIVE_REF_RE = re.compile(re.escape(ARCHIVE_URL) + r"([^\s\"']+?)\.tar\.gz")
 # Install commands live in indented RST literal blocks; prose that mentions
 # ``pip install django-tinycontent`` inline (e.g. to warn against it) doesn't.
 PIP_COMMAND_RE = re.compile(r"^\s+pip install\b.*\bdjango-tinycontent\b")
@@ -49,7 +54,16 @@ def main() -> int:
                 refs += 1
                 if ref != expected:
                     errors.append(f"{name}:{lineno}: pins @{ref}, expected @{expected}")
-            if PIP_COMMAND_RE.search(line) and REPO_URL not in line:
+            for ref in ARCHIVE_REF_RE.findall(line):
+                if ref != expected:
+                    errors.append(
+                        f"{name}:{lineno}: archive tag {ref}, expected {expected}"
+                    )
+            if (
+                PIP_COMMAND_RE.search(line)
+                and REPO_URL not in line
+                and ARCHIVE_URL not in line
+            ):
                 errors.append(
                     f"{name}:{lineno}: installs django-tinycontent from "
                     "PyPI (the upstream package); use the git URL"

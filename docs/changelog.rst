@@ -10,7 +10,9 @@ v2.2.1
   published to PyPI: the ``django-tinycontent`` name there belongs to
   the original, unmaintained project, so the old instructions installed
   that package instead of this one. The same applies to the
-  ``[tinymce]`` extra.
+  ``[tinymce]`` extra. Where ``git`` isn't available (e.g. slim Docker
+  images), the docs show installing the tag's source archive
+  (``.../archive/refs/tags/v2.2.1.tar.gz``) instead.
 * The ``ImproperlyConfigured`` error raised when
   ``TINYCONTENT_USE_TINYMCE`` is enabled without ``django-tinymce`` no
   longer suggests installing from PyPI.

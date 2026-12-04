@@ -12,6 +12,12 @@ or, in a ``requirements.txt``::
 
     django-tinycontent @ git+https://github.com/watchdogpolska/django-tinycontent.git@v2.2.1
 
+The ``git+`` form needs ``git`` installed. Where it isn't (e.g.
+``python:*-slim`` Docker images), install the same tag's source archive
+instead::
+
+    pip install "django-tinycontent @ https://github.com/watchdogpolska/django-tinycontent/archive/refs/tags/v2.2.1.tar.gz"
+
 Releases are listed at
 https://github.com/watchdogpolska/django-tinycontent/releases.
 
