@@ -16,6 +16,11 @@ v2.2.0
   and the docs.
 * The dev container image now uses Python 3.14 (run ``make demo-build``
   to rebuild).
+* Renovate no longer proposes Python version bumps for the
+  ``python-version`` values in ``.github/workflows/ci.yml``. Changing
+  which Python versions are supported is now done by hand, and
+  ``scripts/check_python_versions.py`` checks those changes for
+  consistency.
 * Behaviour change: the indexer now keeps ``active`` in sync for every
   content block, not only for blocks it autocreated. After each run:
 
